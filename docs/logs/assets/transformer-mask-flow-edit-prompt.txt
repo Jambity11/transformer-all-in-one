@@ -1,0 +1,14 @@
+Edit this infographic with ONLY these two targeted changes. Preserve the title, legend, ALL three upper mask construction panels, ALL middle routing arrows and attention boxes, ALL lower-left three mask grids, and all numeric shapes exactly as they are. Preserve image style and readability.
+1. In the lower-middle vertical flow “注意力计算的常见流程”, REMOVE ALL parenthesized mathematical/code formula lines from the boxes. Keep the simple Chinese steps:
+“Q 与 K 转置后相乘”
+“按每头特征维度缩放分数”
+“按掩码将禁止位置设为 −∞”
+“Softmax：禁止位置权重为 0”
+“权重与 V 相乘 → 注意力输出”
+Keep clear downward arrows. Do not display d_k or any undefined symbols.
+2. Replace ONLY the lower-right box currently titled “关键说明” and its bullet points with a compact concrete table titled “查询位置 1 的分数示例”. Subtitle “键位置 0、1 可读；2 是未来；3 是未来且为 PAD”. A 4-column data table with columns “键0 键1 键2 键3”. Three rows exactly:
+“屏蔽前分数” 2 1 0 0
+“屏蔽后分数” 2 1 −∞ −∞
+“Softmax 权重” 0.731 0.269 0 0
+Small bottom label “分数仅用于演示”.
+Make the simple flow and worked table readable and well spaced. No other changes. Do not introduce any extra warnings, disclaimers, bullet lists, equations, or duplicate captions.

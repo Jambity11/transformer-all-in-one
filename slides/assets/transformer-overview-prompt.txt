@@ -1,0 +1,98 @@
+Use case: scientific-educational
+Create ONE large, high-resolution Chinese technical diagram of the ORIGINAL 2017 Encoder–Decoder Transformer, much more detailed than the original paper's Figure 1. Intended for serious university study and a research presentation. Landscape 3840x2160 if supported, maximize legibility and resolution. Flat vector-like scientific infographic, crisp accurate text, white background, dark navy text, restrained blue encoder, amber decoder, teal attention detail, purple memory connection. No decorative illustration, no mascots, no 3D, no watermark. Generous margins and separated arrow routing. Chinese labels with English technical terms where helpful.
+
+Title: “Transformer 整体框架 · 详细展开”
+Subtitle: “原始 Encoder–Decoder · Post-LN · 主流程自上而下”
+Immediately under title, a clearly readable two-row symbol legend BEFORE any formulas:
+“B：批大小   S：源序列长度   T：目标输入长度   d：模型维度   h：注意力头数   dₖ=dᵥ=d/h：每头维度”
+“N：堆叠层数   d_ff：前馈隐藏维度   V_tgt：目标词表大小   Q：查询   K：键   V：值   M：注意力掩码   W、b：可学习权重与偏置”
+Use three major columns; first two are whole architecture, right column is an attention detail inset. All main paths run TOP TO BOTTOM. Use actual arrowheads, no tangled overlapping lines. Residual paths must branch from each sublayer INPUT and bypass only that sublayer plus dropout, then join ADD before LayerNorm. No residual from raw IDs or across whole blocks.
+
+LEFT COLUMN title “① Encoder 编码器”
+Source token IDs [B,S]
+↓
+“Token Embedding × √d”
+↓ ADD node, separate side arrow from “正弦位置编码 [S,d]”
+↓ “Dropout · [B,S,d]”
+↓
+large lightly blue shaded ENCLOSURE marked “Encoder Layer × N（各层参数独立）”
+inside:
+“多头自注意力 Self-Attention”
+“Q、K、V 均来自本层输入”
+“源序列 padding mask”
+↓ “Dropout” ↓ “残差相加 Add” ↓ “LayerNorm”
+Explicit bypass from self-attention input to its Add.
+↓ “逐位置前馈网络 FFN”
+“Linear d→d_ff → ReLU → Linear d_ff→d”
+↓ “Dropout” ↓ “残差相加 Add” ↓ “LayerNorm”
+Explicit bypass from FFN input to its Add.
+end enclosure
+↓ “Encoder 最终输出 / Memory [B,S,d]”
+A purple connector from THIS FINAL MEMORY ONLY runs through the gutter into decoder Cross-Attention K,V port. Label “供每一层 Decoder 的 Cross-Attention 使用”. Do NOT connect memory to decoder masked self-attention or its query input. Leave enough vertical / gutter space for this connector.
+
+MIDDLE COLUMN title “② Decoder 解码器”
+“右移的目标 token [B,T]”
+small “训练：[BOS, y₁, …, yₜ₋₁]；BOS = 起始符”
+↓ “Token Embedding × √d”
+↓ ADD node, side arrow from “正弦位置编码 [T,d]”
+↓ “Dropout · [B,T,d]”
+↓
+large lightly amber shaded enclosure “Decoder Layer × N（各层参数独立）”
+inside sequentially:
+“掩码多头自注意力 Masked Self-Attention”
+“Q、K、V 均来自本层目标侧输入”
+“causal mask + 目标 padding mask”
+↓ “Dropout → Add → LayerNorm”
+Explicit residual bypass from input of that attention to Add.
+↓
+“多头交叉注意力 Cross-Attention”
+“Q：上一子层输出 [B,T,d]”
+“K、V：Encoder 最终输出 [B,S,d]”
+“源序列 padding mask”
+↓ “Dropout → Add → LayerNorm”
+Explicit residual bypass from cross-attention QUERY input to Add.
+↓
+“逐位置前馈网络 FFN”
+“Linear d→d_ff → ReLU → Linear d_ff→d”
+↓ “Dropout → Add → LayerNorm”
+Explicit residual bypass from FFN input to Add.
+end enclosure
+↓ “词表投影 Linear d→V_tgt”
+↓ “logits [B,T,V_tgt]”
+Branch TWO paths after logits:
+“训练：CrossEntropy”
+“对齐标签 [y₁,…,yₜ]，忽略 PAD”
+and “推理：Softmax → 选下一个 token”
+“追加到前缀，重复解码”
+Important: CrossEntropy takes logits directly; no mandatory softmax before training loss. PAD means padding token, explain in small label “PAD：填充符”. Small inference feedback arrow may terminate at decoder input, keep external and noncrossing, or simply use the repeat text to avoid clutter.
+
+RIGHT COLUMN title “③ 多头注意力内部”
+At its top define “Lq：查询长度；Lk：键/值长度”
+Small caption “每个注意力模块各自拥有投影参数”
+A 3-stream input schematic:
+“查询输入” → “Linear W_Q” → “拆成 h 个头” → “Q [B,h,Lq,dₖ]”
+“键输入” → “Linear W_K” → “拆成 h 个头” → “K [B,h,Lk,dₖ]”
+“值输入” → “Linear W_V” → “拆成 h 个头” → “V [B,h,Lk,dᵥ]”
+Then show Q and K merging to “QKᵀ / √dₖ”
+→ “加掩码 M”
+→ “Softmax（沿键的位置维度）”
+→ “Attention Dropout”
+→ “与 V 矩阵相乘”
+The V stream MUST bypass score computation and feed weighted sum only.
+→ “每头输出 [B,h,Lq,dᵥ]”
+→ “拼接各头 [B,Lq,d]”
+→ “输出投影 W_O”
+→ “输出 [B,Lq,d]”
+Annotate scores/weights shape “[B,h,Lq,Lk]”.
+Under detail add compact mask mini-panel:
+“掩码：允许位置加 0；禁止位置加 −∞”
+A small 4x4 triangular causal-mask grid with row label “查询位置” and column label “键位置”, lower triangle INCLUDING diagonal allowed, upper triangle blocked. Label “仅屏蔽未来；另叠加 padding mask”.
+Then small mapping:
+“Encoder 自注意力：Lq=Lk=S”
+“Decoder 自注意力：Lq=Lk=T”
+“交叉注意力：Lq=T，Lk=S”
+Bottom strip spanning image:
+“Post-LN 顺序：子层 → Dropout → 残差相加 → LayerNorm”
+“训练可同时计算各目标位置；自回归推理逐 token 生成”
+Small source credit: “依据：Attention Is All You Need，2017”
+Ensure the final image is structurally precise; all labels spelled correctly; no invented shortcut arrows. Prioritize readable type, balanced spacing, and clear residual / memory connections over decorative style. Do not omit any major module.

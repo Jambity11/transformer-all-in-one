@@ -1,0 +1,110 @@
+Use case: scientific-educational
+Asset type: Chinese technical learning diagram for a Transformer implementation project.
+Create ONE large high-resolution landscape infographic, request 3840x2160 if supported. Clear mature academic style, white background, dark readable text, flat vector-like diagram, restrained blue for source padding, amber for target padding, violet for causal masking. Generous spacing and highly legible Chinese typography. No characters, cartoons, decorations, or watermark.
+
+Primary request: Explain EXACTLY where padding masks and a causal mask are created, where they are used in an original Encoder–Decoder Transformer, and how they affect attention scores. The viewer is learning tensor shapes. Be visually explicit rather than filling image with paragraphs. Draw matrices as actual grids with row and column labels.
+
+Title: “Transformer 的两类掩码：在哪里创建，在哪里使用”
+Immediately below title, define symbols before any shapes:
+“B：批大小　H：头数　S：源长度　T：目标输入长度”
+“本例 B=2，H=8，S=5，T=4；PAD 编号=0”
+“True / T：屏蔽　False / F：允许　Q：查询　K：键　V：值”
+
+LAYOUT: three horizontal bands, aligned columns. Use 3 compact mask creation panels in upper band, three attention destination panels in middle band, a large worked mask example and common calculation flow in lower band. Avoid crossed arrows. When routing source mask to two destinations, use a dedicated margin/gutter and one branch junction, or use matching exact-name labeled ports so no arrow ambiguities.
+
+UPPER BAND heading “1 · 根据编号与目标长度创建掩码”
+Panel A, blue:
+“源填充掩码 src_padding_mask”
+Input source IDs, a 2x5 table, rows A and B:
+A: 12 35 46 0 0
+B: 18 29 37 41 0
+↓ arrow label “与 PAD 编号比较”
+Output boolean grid shape “[B,S] = [2,5]”:
+A: F F F T T
+B: F F F F T
+Label “每个样本一行，标记源侧 PAD 键”
+
+Panel B, amber:
+“目标填充掩码 tgt_padding_mask”
+Input target IDs, 2x4:
+A: 1 52 68 0
+B: 1 17 28 39
+↓ “与 PAD 编号比较”
+Output boolean grid shape “[B,T] = [2,4]”:
+A: F F F T
+B: F F F F
+Label “每个样本一行，标记目标侧 PAD 键”
+
+Panel C, violet:
+“目标因果掩码 tgt_mask”
+“根据目标输入长度 T=4 创建”
+Output grid shape “[T,T] = [4,4]”
+Label rows “查询位置”, columns “键位置”; indices 0 1 2 3.
+Grid EXACT:
+F T T T
+F F T T
+F F F T
+F F F F
+Label “上三角屏蔽未来；对角线允许读取自己”
+
+MIDDLE BAND heading “2 · 三个注意力位置使用哪些掩码”
+Three equally clear attention destination boxes:
+1. “Encoder 自注意力”
+“Q、K、V 来自源侧”
+“分数形状 [B,H,S,S]”
+Blue tag “源填充掩码”
+“广播为 [B,1,1,S]”
+Show link/port from upper A.
+
+2. “Decoder 自注意力”
+“Q、K、V 来自目标侧”
+“分数形状 [B,H,T,T]”
+Amber tag “目标填充掩码” and Violet tag “目标因果掩码”
+“填充掩码广播为 [B,1,1,T]”
+“因果掩码广播为 [1,1,T,T]”
+Show upper B and upper C connect ONLY here.
+
+3. “Decoder 交叉注意力”
+“Q 来自目标侧；K、V 来自 Encoder 输出”
+“分数形状 [B,H,T,S]”
+Blue tag “同一份源填充掩码”
+“广播为 [B,1,1,S]”
+Connect upper A source padding. NO causal mask link into cross attention.
+
+LOWER BAND heading “3 · 示例：样本 A 的 Decoder 自注意力”
+On left, three 4x4 grids in an equation-like row, plus right-side shared computation flow.
+All three grids rows/query and columns/key indices 0 1 2 3. Give legend “· 允许　× 屏蔽”. Use tint and × for blocked, dot for allowed. DO NOT use color as only distinction.
+First grid caption “因果限制”
+EXACT:
+dot X X X
+dot dot X X
+dot dot dot X
+dot dot dot dot
+Then a visible OR / “逻辑或” symbol.
+Second grid caption “目标 PAD 标记广播到每一行”
+EXACT:
+dot dot dot X
+dot dot dot X
+dot dot dot X
+dot dot dot X
+Then equals sign.
+Third grid caption “最终屏蔽位置”
+EXACT:
+dot X X X
+dot dot X X
+dot dot dot X
+dot dot dot X
+Small label below “第 3 列是 PAD 键，所有查询都忽略这一列”
+Small extra label “PAD 查询所在行仍可有输出；填充掩码屏蔽的是键列”
+
+On right, a compact common vertical flow diagram:
+“Q 与 K 转置后相乘”
+↓ “缩放后的分数 score”
+↓ “按掩码将禁止位置设为 −∞”
+↓ “Softmax：禁止位置权重为 0”
+↓ “权重 × V → 注意力输出”
+The mask application step is visually highlighted. There is NO softmax before masking and NO applying these masks to raw token IDs or to final output. Source token IDs are used only to construct boolean masks.
+Bottom caption “创建布尔标记 → 逐层传递 → 在注意力分数上执行 masked_fill → Softmax”
+Bottom small note “本图采用手写接口约定：True 表示屏蔽”
+
+Constraints: All numbers and matrices must be exactly correct. Preserve distinction between the original 2D padding mask and its broadcast version. Do not draw padding masks originally as square attention matrices. Explicitly show the same source padding mask is used by both encoder self-attention and decoder cross-attention. End with a clean rectangular layout, generous readable labels, no overlapping text or arrows.

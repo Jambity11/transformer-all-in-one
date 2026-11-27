@@ -1,0 +1,29 @@
+EDIT 1
+Edit this technical diagram. Preserve title, symbol legend, all text, all colors, right-hand attention detail, and overall three-column composition. Correct ONLY the residual and main-flow arrows in encoder and decoder, plus remove redundant repetition markers inside layer enclosures. Precision matters more than aesthetics.
+For EACH of the five sublayers (encoder self-attention, encoder FFN, decoder masked self-attention, decoder cross-attention, decoder FFN):
+1. Place a visible filled junction dot on the actual input wire immediately BEFORE the sublayer box.
+2. One branch of that junction enters the sublayer.
+3. Main computation MUST visibly flow from the output of the sublayer to Dropout, then to Add, then to LayerNorm.
+4. Second branch must bypass the ENTIRE sublayer AND Dropout and connect DIRECTLY to the Add node, NEVER to Dropout. This is the residual. Label it 残差.
+5. LayerNorm output MUST visibly connect to the input junction of the next sublayer. For final sublayer connect to final Encoder Memory or Decoder vocabulary projection.
+Current decoder erroneous left-side arrows terminate at Dropout; fix them so they go to Add directly. Explicitly connect each attention/FFN bottom output to its corresponding Dropout. Use clear orthogonal routes and junction dots, no arrows through labels. You may increase diagram height / spacing to make these five paths unambiguous.
+Encoder output memory → cross-attention K,V purple wire must remain exactly. Cross-attention residual uses decoder query-side input, not encoder memory.
+Keep ONLY one “× N” in each main Encoder Layer and Decoder Layer enclosure header. Remove extra internal “× N” and internal repetition dots, since a complete layer is repeated, not individual sublayers separately.
+All other image content unchanged; crisp Chinese text, high resolution.
+
+EDIT 2
+Correct the diagram's residual flow using a SIMPLER and absolutely unambiguous representation. Keep all titles, symbol definitions, right column, embedding, encoder memory to cross attention purple connection, masks and training/inference paths intact.
+REMOVE ALL BLACK SIDE RESIDUAL WIRES AND BLACK JUNCTION DOTS from both encoder and decoder. These currently contain incorrect connections. Do not redraw side residual paths.
+Replace the Dropout, Add and LayerNorm boxes below EACH of the 5 sublayers with ONE wide rectangular node with this exact text:
+“Dropout → Add（加回本子层输入）→ LayerNorm”
+Then draw ONE clear main vertical downward arrow from the center bottom of each attention / FFN box to the center top of that combined node, and ONE clear main vertical downward arrow from the center bottom of that combined node to the next attention / FFN box. The first sublayer input must connect directly from the embedding dropout above the stack; final combined node connects downward to Encoder Memory or Decoder vocabulary projection.
+Use the spare left-hand space to widen boxes and increase text readability. Absolutely NO left-side residual wires or junction dots should remain. The residual is represented by the precise label “加回本子层输入” inside each combined node, not by a separate edge.
+For Cross-Attention, small annotation next to its combined node: “残差取 Q 投影前的 Decoder 输入”. Encoder memory goes ONLY to K,V, not to residual.
+Replace bottom pink caption with “残差定义：x 为本子层输入；先计算子层与 Dropout，再与 x 相加，最后 LayerNorm”
+Every symbol or supplementary caption otherwise unchanged. No extra repetition markers. Highest clarity, large clean educational diagram.
+
+EDIT 3
+Make a tiny precise correction to this image. Preserve every existing box and text and right column. Restore the POSITIONAL ENCODING ADDITION which was accidentally removed:
+In BOTH encoder and decoder columns, between Token Embedding and the first Dropout draw a small circled + junction. Route the embedding output vertically into +, and the right-hand existing 正弦位置编码 box via a short elbow arrow into +. Then + down to Dropout. Shift each first Dropout slightly down if necessary; don't delete or merge these additions.
+Complete missing main flow arrow segments: first embedding Dropout must connect continuously to the first attention box through the layer enclosure header region, routing around the header text. Each pink combined Dropout→Add→LayerNorm node must connect down to the next FFN/attention box. Specifically complete decoder cross-attention pink node to decoder FFN (route around small red caption); complete final decoder pink node → vocabulary projection → logits. No residual side wires.
+Keep all other contents unchanged. All text must remain clean and readable.

@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "transformer-all-in-one"
+version = "0.1.0"
+description = "A learning implementation of the original Transformer"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.4",
+    "datasets>=3.0",
+    "sacremoses>=0.1.1",
+    "subword-nmt==0.3.8",
+    "sacrebleu>=2.4,<3",
+    "numpy>=1.24",
+    "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+monitor = ["swanlab>=0.10.6,<1"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["transformer", "transformer.*"]
+namespaces = false
