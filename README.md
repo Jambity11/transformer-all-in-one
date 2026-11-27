@@ -2,7 +2,7 @@
 
 围绕 Transformer 的实现、原理理解、汇报展示与题目，持续积累代码和学习记录。
 
-不止是手搓 Transformer，也用于整理论文阅读笔记、制作汇报 PPT，以及收集和梳理网上与 Transformer 有关的问题。
+不止是手搓 Transformer，也用于整理论文阅读笔记，以及收集和梳理网上与 Transformer 有关的问题。
 
 ## 服务器训练
 
