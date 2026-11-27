@@ -1,0 +1,9 @@
+# Downloaded datasets and generated caches.
+.cache/
+
+# Generated training datasets and experiment outputs.
+/data/
+/runs/
+__pycache__/
+*.py[cod]
+*.egg-info/
