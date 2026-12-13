@@ -2,6 +2,8 @@
 
 项目提供完整流程：WMT14 → Moses 初步分词 → 共享 BPE → 共享词表 → 磁盘编号数据 → Transformer 训练 → 译文和 SacreBLEU。
 
+已完成的 RTX 4090 / 100,000 次更新实验见 [WMT14 实验报告](../experiments/wmt14-en-de/transformer-base/README.md)。学习模型结构可先阅读 [架构说明](architecture.md)，观察一次 CPU 参数更新见 [单步调试指南](debugging.md)。
+
 ## 1. 环境和项目传输
 
 在服务器的项目根目录执行：
@@ -190,6 +192,8 @@ python train.py --device cuda --resume auto --swanlab
 
 ## 本机集成验证记录
 
-2026-11-26 使用本地缓存中的真实 WMT14 小样本（12 对训练、4 对验证、4 对测试），在 Windows、Python 3.11、PyTorch 2.15.0 CPU 环境完成：双进程 Moses 预处理、共享 BPE、词表与二进制编码、DataLoader 工作进程、梯度累积、验证和保存。连续训练 4 步与训练 2 步后恢复至 4 步，跨越 epoch 后模型所有参数的最大差值为 0。单句生成、束搜索、SacreBLEU/chrF 输出均已跑通。CUDA 混合精度将在服务器 GPU 环境中运行。
+2026-11-26 使用本地缓存中的真实 WMT14 小样本（12 对训练、4 对验证、4 对测试），在 Windows、Python 3.11、PyTorch 2.15.0 CPU 环境完成：双进程 Moses 预处理、共享 BPE、词表与二进制编码、DataLoader 工作进程、梯度累积、验证和保存。连续训练 4 步与训练 2 步后恢复至 4 步，跨越 epoch 后模型所有参数的最大差值为 0。单句生成、束搜索、SacreBLEU/chrF 输出均已跑通。
+
+随后已在 RTX 4090、PyTorch 2.8.0+cu128、BF16 环境完成完整训练与 3,003 句测试评估，指标和实际环境见 [实验归档](../experiments/wmt14-en-de/transformer-base/README.md)。
 
 SwanLab 0.10.6 已在离线模式下接入小样本恢复训练，完成训练与验证指标写入、实验 ID 保存和 SDK 结束刷新。Windows 本机使用 SDK 时可设置 `PYTHONUTF8=1`，统一子进程文本编码。

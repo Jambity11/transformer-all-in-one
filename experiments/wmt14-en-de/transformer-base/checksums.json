@@ -1,0 +1,34 @@
+{
+  "config.json": {
+    "bytes": 802,
+    "sha256": "64f02c972d170364a3ca09925dd7446d21cef97d22ce903e70e917c53a58337d"
+  },
+  "environment.json": {
+    "bytes": 226,
+    "sha256": "75597e49c5d5f7893a6c8b5980e13d8c1062bb744640ac7422144a79ff1cef37"
+  },
+  "training-metrics.jsonl": {
+    "bytes": 430173,
+    "sha256": "b7f5f8f81a4fedd6bab04519eda7d8ded268a4d0a582e9c261c03efe6464f830"
+  },
+  "metrics.json": {
+    "bytes": 558,
+    "sha256": "ecc22133f7e28fffc444c58287808db1835fbb974bee06389751d6d3bdf3ed75"
+  },
+  "hypotheses.de": {
+    "bytes": 394983,
+    "sha256": "b71dc058384894918e6accd311114c039c57995062b98f5a104fef213b6ac7c8"
+  },
+  "references.de": {
+    "bytes": 399406,
+    "sha256": "ae5d110486bc33d7175e9e28c7d0051eb3e5fcd2166dd93371089852c091a20e"
+  },
+  "swanlab-metadata.json": {
+    "bytes": 1034,
+    "sha256": "2f4d9daa6fcb6c7dd24929cb93ad1cffa9558cad9817a84661db2525de7e736a"
+  },
+  "swanlab-run.json": {
+    "bytes": 82,
+    "sha256": "786ad106540809f10dec60e4300389880d8b25adc6f79029eeef7fe6e9c04ee4"
+  }
+}

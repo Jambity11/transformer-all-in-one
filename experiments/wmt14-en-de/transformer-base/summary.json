@@ -1,0 +1,29 @@
+{
+  "completed_step": 100000,
+  "evaluation_step": 99000,
+  "training_records": 2000,
+  "validation_records": 100,
+  "best_validation": {
+    "step": 99000,
+    "epoch": 15,
+    "val_nll": 1.6206345392230819,
+    "val_ppl": 5.056297718070914,
+    "val_tokens": 83680
+  },
+  "final_training": {
+    "step": 100000,
+    "epoch": 15,
+    "train_loss": 3.0481281065043833,
+    "lr": 0.00013975424859373687,
+    "grad_norm": 0.42084047198295593,
+    "target_tokens_per_update": 21752.62,
+    "target_tokens_per_second": 40597.51355838722
+  },
+  "final_validation": {
+    "step": 100000,
+    "epoch": 15,
+    "val_nll": 1.621974549740268,
+    "val_ppl": 5.063077751834893,
+    "val_tokens": 83680
+  }
+}

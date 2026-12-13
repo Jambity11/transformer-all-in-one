@@ -1,5 +1,7 @@
 # 代码结构与实现顺序
 
+完整模型的输入输出与掩码传递见 [架构说明](../../docs/architecture.md)，数据流程见 [数据流水线](../../docs/data-pipeline.md)，逐行观察训练见 [单步调试指南](../../docs/debugging.md)。
+
 参考 PyTorch 将函数式计算与模块类分开的组织方式；这里保留独立的
 `FeedForward` 类，便于学习和检查。
 

@@ -1,0 +1,15 @@
+{
+  "checkpoint": "/root/autodl-tmp/transformer-all-in-one/runs/transformer-base/best.pt",
+  "step": 99000,
+  "split": "test",
+  "sentences": 3003,
+  "bleu": 25.474895389568978,
+  "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+  "chrf": 56.34026934969353,
+  "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0",
+  "beam_size": 4,
+  "length_penalty": 0.6,
+  "max_new_tokens": 256,
+  "precision": "bfloat16",
+  "data_fingerprint": "e793c9a81e8d0d290c7edd2fe3d6b511e7d954f0958f6b8d4217426205d49ff8"
+}

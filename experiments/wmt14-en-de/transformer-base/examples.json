@@ -1,0 +1,30 @@
+{
+  "selection": "Manually selected qualitative examples; indices follow the full test split and archived text line order.",
+  "source": "wmt/wmt14 de-en, test, revision b199e406369ec1b7634206d3ded5ba45de2fe696",
+  "examples": [
+    {
+      "index": 2095,
+      "line": 2096,
+      "category": "reference_match",
+      "source": "Is Europe's elite ready to do business with Britain?",
+      "reference": "Ist Europas Elite bereit, mit Großbritannien Geschäfte zu machen?",
+      "hypothesis": "Ist Europas Elite bereit, mit Großbritannien Geschäfte zu machen?"
+    },
+    {
+      "index": 698,
+      "line": 699,
+      "category": "lexical_error",
+      "source": "Time is recorded and water quantity measured in a vat at the end.",
+      "reference": "Zeit und Wassermenge in einem Bottich werden am Ende gemessen.",
+      "hypothesis": "Die Zeit wird aufgezeichnet und die Wassermenge am Ende in einem Vat gemessen."
+    },
+    {
+      "index": 1611,
+      "line": 1612,
+      "category": "source_copy",
+      "source": "This and another bedroom were completely burnt out.",
+      "reference": "Dieses und ein weiteres Zimmer brannten vollständig aus.",
+      "hypothesis": "This and another bedroom were completely burnt out."
+    }
+  ]
+}

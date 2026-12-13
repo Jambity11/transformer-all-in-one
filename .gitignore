@@ -8,6 +8,7 @@ __pycache__/
 *.py[cod]
 *.egg-info/
 
-.vscode/
+.vscode/*
+!.vscode/launch.json
 
 ~**

@@ -1,0 +1,12 @@
+{
+  "packages": {
+    "torch": "2.8.0+cu128",
+    "datasets": "5.2.0",
+    "numpy": "2.3.2",
+    "subword-nmt": "0.3.8",
+    "sacremoses": "0.2.0",
+    "sacrebleu": "2.6.0"
+  },
+  "device": "cuda",
+  "precision": "bfloat16"
+}

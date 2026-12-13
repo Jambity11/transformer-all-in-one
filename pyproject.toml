@@ -20,6 +20,7 @@ dependencies = [
 
 [project.optional-dependencies]
 monitor = ["swanlab>=0.10.6,<1"]
+report = ["matplotlib>=3.8"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

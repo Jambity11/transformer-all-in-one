@@ -1,0 +1,40 @@
+# 单步学习用的小模型，走同一套模型与训练函数。
+[model]
+d_model = 64
+num_heads = 4
+d_ff = 128
+num_encoder_layers = 1
+num_decoder_layers = 1
+max_len = 512
+dropout = 0.1
+share_embeddings = true
+
+[data]
+directory = "data/wmt14-debug"
+
+[training]
+# 调试脚本会在此目录下为每次运行创建带时间戳的子目录。
+output_dir = "runs/debug"
+device = "cpu"
+precision = "float32"
+seed = 42
+max_steps = 1
+tokens_per_batch = 128
+accumulation_steps = 1
+bucket_size = 128
+# 数据加载在主进程进行，断点可直接进入 Dataset 和批次补齐函数。
+num_workers = 0
+cpu_threads = 2
+warmup_steps = 4
+learning_rate_factor = 1.0
+beta1 = 0.9
+beta2 = 0.98
+epsilon = 1e-9
+label_smoothing = 0.1
+grad_clip = 1.0
+log_every = 1
+validate_every = 1
+checkpoint_every = 1
+
+[tracking]
+mode = "disabled"
